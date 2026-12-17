@@ -2,11 +2,30 @@ import { useState } from "react";
 
 const emptyExercise = { name: "", sets: "", reps: "", weight: "" };
 
-function WorkoutForm({ onAdd }) {
-  const [title, setTitle] = useState("");
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
-  const [notes, setNotes] = useState("");
-  const [exercises, setExercises] = useState([{ ...emptyExercise }]);
+const todayString = () => {
+  const now = new Date();
+  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  return now.toISOString().slice(0, 10);
+};
+
+function WorkoutForm({ onSubmit, initialWorkout, onCancel }) {
+  const isEditing = Boolean(initialWorkout);
+
+  const [title, setTitle] = useState(initialWorkout?.title || "");
+  const [date, setDate] = useState(
+    initialWorkout ? initialWorkout.date.slice(0, 10) : todayString()
+  );
+  const [notes, setNotes] = useState(initialWorkout?.notes || "");
+  const [exercises, setExercises] = useState(
+    initialWorkout
+      ? initialWorkout.exercises.map((item) => ({
+          name: item.name,
+          sets: item.sets,
+          reps: item.reps,
+          weight: item.weight,
+        }))
+      : [{ ...emptyExercise }]
+  );
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
@@ -43,10 +62,18 @@ function WorkoutForm({ onAdd }) {
 
     setSaving(true);
     try {
-      await onAdd({ title: title.trim(), date, notes: notes.trim(), exercises: cleanExercises });
-      setTitle("");
-      setNotes("");
-      setExercises([{ ...emptyExercise }]);
+      await onSubmit({
+        title: title.trim(),
+        date,
+        notes: notes.trim(),
+        exercises: cleanExercises,
+      });
+
+      if (!isEditing) {
+        setTitle("");
+        setNotes("");
+        setExercises([{ ...emptyExercise }]);
+      }
     } catch (err) {
       setError(err.message);
     } finally {
@@ -56,7 +83,7 @@ function WorkoutForm({ onAdd }) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <h2>Add a workout</h2>
+      <h2>{isEditing ? "Edit workout" : "Add a workout"}</h2>
 
       <input
         type="text"
@@ -125,8 +152,14 @@ function WorkoutForm({ onAdd }) {
       {error && <p className="error">{error}</p>}
 
       <button type="submit" disabled={saving}>
-        {saving ? "Saving..." : "Save workout"}
+        {saving ? "Saving..." : isEditing ? "Save changes" : "Save workout"}
       </button>
+
+      {onCancel && (
+        <button type="button" onClick={onCancel}>
+          Cancel
+        </button>
+      )}
     </form>
   );
 }
