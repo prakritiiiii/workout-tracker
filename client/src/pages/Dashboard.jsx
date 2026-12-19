@@ -1,17 +1,23 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext";
 import WorkoutForm from "../components/WorkoutForm";
+import WorkoutFilters from "../components/WorkoutFilters";
+import Progress from "../components/Progress";
+import Goals from "../components/Goals";
 
 const sortByDate = (list) =>
   [...list].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+const emptyFilters = { search: "", exercise: "", from: "", to: "" };
 
 function Dashboard() {
   const { user, token, logout } = useAuth();
   const navigate = useNavigate();
   const [workouts, setWorkouts] = useState([]);
   const [editingId, setEditingId] = useState(null);
+  const [filters, setFilters] = useState(emptyFilters);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -84,6 +90,50 @@ function Dashboard() {
     logout();
     navigate("/");
   };
+  //workoutFilters logic added below
+
+  // every exercise name used so far, for the filter drop-down
+  const exerciseNames = useMemo(() => {
+    const names = new Map();
+    workouts.forEach((workout) => {
+      workout.exercises.forEach((item) => {
+        const key = item.name.trim().toLowerCase();
+        if (!names.has(key)) names.set(key, item.name.trim());
+      });
+    });
+    return [...names.entries()].sort((a, b) => a[1].localeCompare(b[1]));
+  }, [workouts]);
+
+  // the workouts that match what the user typed or picked
+  const filteredWorkouts = useMemo(() => {
+    const search = filters.search.trim().toLowerCase();
+
+    return workouts.filter((workout) => {
+      const day = workout.date.slice(0, 10);
+      if (filters.from && day < filters.from) return false;
+      if (filters.to && day > filters.to) return false;
+
+      if (filters.exercise) {
+        const hasExercise = workout.exercises.some(
+          (item) => item.name.trim().toLowerCase() === filters.exercise
+        );
+        if (!hasExercise) return false;
+      }
+
+      if (search) {
+        const text = [
+          workout.title,
+          workout.notes,
+          ...workout.exercises.map((item) => item.name),
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!text.includes(search)) return false;
+      }
+
+      return true;
+    });
+  }, [workouts, filters]);
 
   return (
     <div className="page">
@@ -91,6 +141,8 @@ function Dashboard() {
       <p>Welcome, {user?.name}!</p>
       <button onClick={handleLogout}>Logout</button>
 
+      <Progress workouts={workouts} />
+      <Goals workouts={workouts} onAuthError={handleSessionError} />
       <WorkoutForm onSubmit={addWorkout} />
 
       <h2>Your workouts</h2>
@@ -100,7 +152,22 @@ function Dashboard() {
         <p>No workouts yet. Add your first one above.</p>
       )}
 
-      {workouts.map((workout) =>
+      {workouts.length > 0 && (
+        <WorkoutFilters
+          filters={filters}
+          onChange={setFilters}
+          exerciseNames={exerciseNames}
+          onClear={() => setFilters(emptyFilters)}
+          shown={filteredWorkouts.length}
+          total={workouts.length}
+        />
+      )}
+
+      {workouts.length > 0 && filteredWorkouts.length === 0 && (
+        <p>No workouts match your filters.</p>
+      )}
+
+      {filteredWorkouts.map((workout) =>
         editingId === workout._id ? (
           <div className="workout-card" key={workout._id}>
             <WorkoutForm
