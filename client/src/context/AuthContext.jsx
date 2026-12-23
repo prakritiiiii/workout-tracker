@@ -13,20 +13,31 @@ function readSavedAuth() {
 
 export function AuthProvider({ children }) {
   const [auth, setAuth] = useState(readSavedAuth);
+  const [loggedOutByUser, setLoggedOutByUser] = useState(false);
 
   const saveAuth = (data) => {
     localStorage.setItem("auth", JSON.stringify(data));
     setAuth(data);
+    setLoggedOutByUser(false); // Reset the logged-out state when saving auth
   };
 
-  const logout = () => {
+   // pass true when the person pressed the Logout button
+  const logout = (byUser = false) => {
     localStorage.removeItem("auth");
     setAuth(null);
+    setLoggedOutByUser(byUser);
   };
+
 
   return (
     <AuthContext.Provider
-      value={{ user: auth?.user, token: auth?.token, saveAuth, logout }}
+      value={{ 
+        user: auth?.user, 
+        token: auth?.token, 
+        loggedOutByUser,
+        saveAuth,
+        logout,
+     }}
     >
       {children}
     </AuthContext.Provider>

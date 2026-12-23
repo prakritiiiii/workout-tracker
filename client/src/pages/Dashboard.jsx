@@ -95,8 +95,7 @@ function Dashboard() {
   };
 
   const handleLogout = () => {
-    logout();
-    navigate("/");
+    logout(true); // Pass true to indicate user-initiated logout
   };
   //workoutFilters logic added below
 

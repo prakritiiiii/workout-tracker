@@ -2,10 +2,10 @@ import { Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 function ProtectedRoute({ children }) {
-  const { token } = useAuth();
+  const { token, loggedOutByUser } = useAuth();
 
   if (!token) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to={loggedOutByUser ? "/" : "/login"} replace />;
   }
   return children;
 }
