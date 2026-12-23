@@ -120,18 +120,35 @@ function Progress({ workouts }) {
 
       <div className="chart-box">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={chartData}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="day" tickFormatter={formatDay} />
-            <YAxis width={50} />
-            <Tooltip labelFormatter={formatDay} />
+                    <LineChart data={chartData}>
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.12)" />
+            <XAxis
+              dataKey="day"
+              tickFormatter={formatDay}
+              tick={{ fill: "#a1a1aa", fontSize: 12 }}
+              stroke="rgba(255,255,255,0.2)"
+            />
+            <YAxis
+              width={50}
+              tick={{ fill: "#a1a1aa", fontSize: 12 }}
+              stroke="rgba(255,255,255,0.2)"
+            />
+            <Tooltip
+              labelFormatter={formatDay}
+              contentStyle={{
+                background: "#16161a",
+                border: "1px solid rgba(255,255,255,0.15)",
+                borderRadius: 8,
+              }}
+              labelStyle={{ color: "#fff" }}
+            />
             <Line
               type="monotone"
               dataKey={metric}
               name={metrics[metric]}
-              stroke="#2563eb"
+              stroke="#e5232e"
               strokeWidth={2}
-              dot={{ r: 4 }}
+              dot={{ r: 4, fill: "#e5232e" }}
             />
           </LineChart>
         </ResponsiveContainer>
