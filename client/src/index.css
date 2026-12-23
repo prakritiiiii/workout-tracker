@@ -180,3 +180,24 @@ textarea {
   font-size: 0.9rem;
   color: #555;
 }
+.recommendations {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 4px 16px 12px;
+  margin: 16px 0;
+}
+
+.recommendations ul {
+  padding-left: 20px;
+}
+
+.recommendations li {
+  margin-bottom: 8px;
+}
+
+.recommendations .hint {
+  color: #777;
+  font-size: 0.85rem;
+  margin: 0;
+}

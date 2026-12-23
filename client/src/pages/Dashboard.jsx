@@ -6,6 +6,7 @@ import WorkoutForm from "../components/WorkoutForm";
 import WorkoutFilters from "../components/WorkoutFilters";
 import Progress from "../components/Progress";
 import Goals from "../components/Goals";
+import Recommendations from "../components/Recommendations";
 
 const sortByDate = (list) =>
   [...list].sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -16,6 +17,7 @@ function Dashboard() {
   const { user, token, logout } = useAuth();
   const navigate = useNavigate();
   const [workouts, setWorkouts] = useState([]);
+  const [goals, setGoals] = useState([]);
   const [editingId, setEditingId] = useState(null);
   const [filters, setFilters] = useState(emptyFilters);
   const [loading, setLoading] = useState(true);
@@ -30,18 +32,22 @@ function Dashboard() {
     return false;
   };
 
-  useEffect(() => {
-    const loadWorkouts = async () => {
+    useEffect(() => {
+    const loadData = async () => {
       try {
-        const data = await apiRequest("/api/workouts", { token });
-        setWorkouts(data);
+        const [workoutData, goalData] = await Promise.all([
+          apiRequest("/api/workouts", { token }),
+          apiRequest("/api/goals", { token }),
+        ]);
+        setWorkouts(workoutData);
+        setGoals(goalData);
       } catch (err) {
         if (!handleSessionError(err)) setError(err.message);
       } finally {
         setLoading(false);
       }
     };
-    loadWorkouts();
+    loadData();
   }, []);
 
   const addWorkout = async (workoutData) => {
@@ -141,8 +147,14 @@ function Dashboard() {
       <p>Welcome, {user?.name}!</p>
       <button onClick={handleLogout}>Logout</button>
 
+      <Recommendations workouts={workouts} goals={goals} />
       <Progress workouts={workouts} />
-      <Goals workouts={workouts} onAuthError={handleSessionError} />
+      <Goals
+        goals={goals}
+        setGoals={setGoals}
+        workouts={workouts}
+        onAuthError={handleSessionError}
+      />
       <WorkoutForm onSubmit={addWorkout} />
 
       <h2>Your workouts</h2>
