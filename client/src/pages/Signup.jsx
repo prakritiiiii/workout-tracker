@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext";
+import AuthLayout from "../components/AuthLayout";
 
 function Signup() {
   const [form, setForm] = useState({ name: "", email: "", password: "" });
@@ -34,14 +35,21 @@ function Signup() {
   };
 
   return (
-    <div className="page">
-      <h1>Sign up</h1>
-
+    <AuthLayout
+      title="Join LiftMetrics"
+      subtitle="Create a free account and start tracking."
+      footer={
+        <>
+          Already have an account? <Link to="/login">Login</Link>
+        </>
+      }
+    >
       <form onSubmit={handleSubmit}>
         <input
           type="text"
           name="name"
           placeholder="Name"
+          autoComplete="name"
           value={form.name}
           onChange={handleChange}
           required
@@ -50,6 +58,7 @@ function Signup() {
           type="email"
           name="email"
           placeholder="Email"
+          autoComplete="email"
           value={form.email}
           onChange={handleChange}
           required
@@ -57,10 +66,10 @@ function Signup() {
         <input
           type="password"
           name="password"
-          placeholder="Password (at least 6 characters)"
+          placeholder="Password (at least 8 characters)"
           value={form.password}
           onChange={handleChange}
-          minLength={6}
+          minLength={8}
           required
         />
 
@@ -70,12 +79,7 @@ function Signup() {
           {loading ? "Creating account..." : "Sign up"}
         </button>
       </form>
-
-      <p>
-        Already have an account? <Link to="/login">Login</Link>
-      </p>
-      <Link to="/">Back to home</Link>
-    </div>
+    </AuthLayout>
   );
 }
 

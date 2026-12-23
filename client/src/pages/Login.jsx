@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext";
+import AuthLayout from "../components/AuthLayout";
 
 function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -34,14 +35,21 @@ function Login() {
   };
 
   return (
-    <div className="page">
-      <h1>Login</h1>
-
+    <AuthLayout
+      title="Welcome back"
+      subtitle="Log in to see your workouts and progress."
+      footer={
+        <>
+          New here? <Link to="/signup">Create an account</Link>
+        </>
+      }
+    >
       <form onSubmit={handleSubmit}>
         <input
           type="email"
           name="email"
           placeholder="Email"
+          autoComplete="email"
           value={form.email}
           onChange={handleChange}
           required
@@ -50,6 +58,7 @@ function Login() {
           type="password"
           name="password"
           placeholder="Password"
+          autoComplete="current-password"
           value={form.password}
           onChange={handleChange}
           required
@@ -61,12 +70,7 @@ function Login() {
           {loading ? "Logging in..." : "Login"}
         </button>
       </form>
-
-      <p>
-        New here? <Link to="/signup">Create an account</Link>
-      </p>
-      <Link to="/">Back to home</Link>
-    </div>
+    </AuthLayout>
   );
 }
 

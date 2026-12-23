@@ -1,0 +1,168 @@
+.auth-page {
+  --red: #e5232e;
+
+  position: relative;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px 24px;
+  overflow: hidden;
+  background: #0a0a0b;
+  color: #fff;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+/* the blurred photo; it reaches past the edges so the blur has no pale border */
+.auth-bg {
+  position: absolute;
+  inset: -40px;
+  background:
+    linear-gradient(rgba(10, 10, 11, 0.55), rgba(10, 10, 11, 0.75)),
+    radial-gradient(circle at 50% 40%, rgba(229, 35, 46, 0.3), transparent 60%),
+    url("/auth-bg.webp") center / cover no-repeat;
+  filter: blur(10px);
+}
+
+.auth-logo {
+  position: absolute;
+  top: 24px;
+  left: 5vw;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.auth-logo-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--red);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+}
+
+/* the glass card */
+.auth-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+  padding: 36px 32px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.auth-card h1 {
+  margin: 0 0 6px;
+  font-family: "Anton", Impact, sans-serif;
+  font-weight: 400;
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.auth-subtitle {
+  margin: 0 0 24px;
+  color: #c4c4cc;
+  font-size: 0.95rem;
+}
+
+.auth-card form {
+  max-width: none;
+  gap: 14px;
+}
+
+.auth-card input {
+  padding: 12px 14px;
+  color: #fff;
+  font-size: 1rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  outline: none;
+}
+
+.auth-card input::placeholder {
+  color: #9a9aa5;
+}
+
+.auth-card input:focus {
+  border-color: var(--red);
+}
+
+/* stops the browser's pale autofill colour from breaking the look */
+.auth-card input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  box-shadow: 0 0 0 1000px rgba(20, 20, 22, 0.95) inset;
+}
+
+.auth-card button {
+  padding: 12px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: var(--red);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.auth-card button:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.auth-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-card .error {
+  margin: 0;
+  padding: 8px 12px;
+  color: #ff8a93;
+  font-size: 0.9rem;
+  background: rgba(229, 35, 46, 0.15);
+  border: 1px solid rgba(229, 35, 46, 0.4);
+  border-radius: 8px;
+}
+
+.auth-footer {
+  margin-top: 20px;
+  color: #c4c4cc;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.auth-footer a {
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 28px 20px;
+  }
+
+  .auth-logo {
+    top: 16px;
+  }
+}
