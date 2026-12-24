@@ -47,48 +47,39 @@ function Landing() {
       </header>
 
       <section className="hero">
-        <div className="hero-main">
-          <div className="hero-content">
-            <p className="eyebrow">More than a notebook</p>
+        <div className="hero-grain" />
 
-            <h1>
-              <span className="word-white">Track</span>
-              <span className="word-red">every rep</span>
-              <span className="word-ghost">get stronger</span>
-            </h1>
+        <div className="hero-word" aria-hidden="true">
+          <span>Build.</span>
+          <span>Grow.</span>
+        </div>
 
-            <ul className="hero-points">
-              <li>Log every set, rep and weight</li>
-              <li>See your progress in charts</li>
-              <li>Reach the goals you set</li>
-            </ul>
+        <img
+          className="hero-person"
+          src="/hero-cutout.png"
+          alt="Athlete lifting in a dark gym"
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
+        />
 
-            <Link to="/signup" className="cta">
-              <span className="circle">
-                <ArrowIcon />
-              </span>
-              Get started free
-            </Link>
-          </div>
-
-          <div className="hero-cards">
-            <a href="#features" className="glass-card">
-              <span>
-                Progress
-                <br />
-                charts
-              </span>
+        <div className="hero-copy">
+          <p className="eyebrow">Workout tracker</p>
+          <h1>
+            Track every rep.
+            <br />
+            Watch yourself grow.
+          </h1>
+          <p className="hero-text">
+            Log every set, rep and weight, see your progress in charts, and
+            reach the goals you set. Free to use, on any device.
+          </p>
+          <Link to="/signup" className="cta">
+            <span className="circle">
               <ArrowIcon />
-            </a>
-            <a href="#features" className="glass-card">
-              <span>
-                Goal
-                <br />
-                tracking
-              </span>
-              <ArrowIcon />
-            </a>
-          </div>
+            </span>
+            Get started free
+          </Link>
         </div>
 
         <div className="hero-stats">
