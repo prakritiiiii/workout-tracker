@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import "./Landing.css";
+import {Tilt} from "../components/motion-primitives/tilt";
+import { Spotlight } from "../components/motion-primitives/spotlight";
 
 function ArrowIcon() {
   return (
@@ -18,7 +20,25 @@ function ArrowIcon() {
     </svg>
   );
 }
+const tiltSpring = { stiffness: 26.7, damping: 4.1, mass: 0.2 };
 
+function FeatureCard({ title, children }) {
+  return (
+    <Tilt
+      rotationFactor={6}
+      isRevese
+      style={{ transformOrigin: "center center" }}
+      springOptions={tiltSpring}
+      className="tilt-card"
+    >
+      <Spotlight size={248} springOptions={tiltSpring} />
+      <article className="feature-card">
+        <h3>{title}</h3>
+        <p>{children}</p>
+      </article>
+    </Tilt>
+  );
+}
 function Landing() {
   return (
     <div className="landing">
@@ -62,7 +82,6 @@ function Landing() {
             e.currentTarget.style.display = "none";
           }}
         />
-
         <div className="hero-copy">
           <p className="eyebrow">Workout tracker</p>
           <h1>
@@ -95,42 +114,30 @@ function Landing() {
             <strong>Every set</strong>
             <span>Reps and weight logged</span>
           </div>
-        </div>
+        </div> 
       </section>
 
       <section id="features" className="section">
         <h2>What you can do</h2>
-        <div className="feature-grid">
-          <article className="feature-card">
-            <h3>Log workouts</h3>
-            <p>
-              Write down your exercises, sets, reps and weight for every
-              session, and edit them any time.
-            </p>
-          </article>
-          <article className="feature-card">
-            <h3>See your progress</h3>
-            <p>
-              Charts show how your weight, reps and total volume change over
-              time for each exercise.
-            </p>
-          </article>
-          <article className="feature-card">
-            <h3>Set goals</h3>
-            <p>
-              Pick a target for any lift and watch the bar fill up as you get
-              closer.
-            </p>
-          </article>
-          <article className="feature-card">
-            <h3>Get suggestions</h3>
-            <p>
-              Simple tips point out what to work on next, based on your
-              history and goals.
-            </p>
-          </article>
-        </div>
-      </section>
+                <div className="feature-grid">
+          <FeatureCard title="Log workouts">
+            Write down your exercises, sets, reps and weight for every
+            session, and edit them any time.
+          </FeatureCard>
+          <FeatureCard title="See your progress">
+            Charts show how your weight, reps and total volume change over
+            time for each exercise.
+          </FeatureCard>
+          <FeatureCard title="Set goals">
+            Pick a target for any lift and watch the bar fill up as you get
+            closer.
+          </FeatureCard>
+          <FeatureCard title="Get suggestions">
+            Simple tips point out what to work on next, based on your
+            history and goals.
+          </FeatureCard>
+        </div> 
+        </section>
 
       <section id="how-it-works" className="section">
         <h2>How it works</h2>

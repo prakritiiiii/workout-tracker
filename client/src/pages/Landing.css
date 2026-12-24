@@ -294,6 +294,7 @@ html {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 12px;
+  height: 90%;
 }
 
 .feature-card h3,
@@ -353,4 +354,17 @@ html {
   .hero-stats {
     gap: 24px;
   }
+}
+.tilt-card {
+  height: 100%;
+  border-radius: 12px;
+}
+
+.feature-grid > .tilt-card {
+  min-width: 0;
+}
+
+.feature-card {
+  height: 100%;
+  box-sizing: border-box;
 }

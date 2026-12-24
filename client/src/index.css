@@ -1,3 +1,7 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -200,4 +204,23 @@ textarea {
   color: #777;
   font-size: 0.85rem;
   margin: 0;
+}
+.spotlight {
+  position: absolute;
+  z-index: 10;
+  border-radius: 12px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at  50% 50%,
+    rgba(255, 255, 255, 0.28),
+    rgba(167, 139, 250, 0.2) 45%,
+    transparent 80%
+  );
+  filter: blur(24px);
+  transition: opacity 0.2s;
+}
+
+.spotlight-on {
+  opacity: 1;
 }
