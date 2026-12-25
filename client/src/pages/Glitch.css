@@ -1,0 +1,130 @@
+/* ---------- glitch effect on the big background words ---------- */
+.hero-word span {
+  position: relative;
+  display: block;
+  animation: glitch-main 4s infinite steps(1);
+}
+
+/* two copies of the word, one cyan and one pink, normally hidden */
+.hero-word span::before,
+.hero-word span::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  text-shadow: none;
+  mix-blend-mode: screen;
+  clip-path: inset(0 0 100% 0);
+}
+
+.hero-word span::before {
+  color: rgba(0, 229, 255, 0.75);
+  animation: glitch-cyan 2s infinite steps(1);
+}
+
+.hero-word span::after {
+  color: rgba(255, 172, 214, 0.75);
+  animation: glitch-pink 2s infinite steps(1);
+}
+
+/* the second word glitches a little later than the first */
+.hero-word span:nth-child(2),
+.hero-word span:nth-child(2)::before,
+.hero-word span:nth-child(2)::after {
+  animation-delay: 1.3s;
+}
+
+@keyframes glitch-main {
+  0%, 89%, 100% { transform: none; opacity: 1; }
+  90% { transform: translate(-3px, 1px) skewX(-4deg); opacity: 0.85; }
+  92% { transform: translate(4px, -1px) skewX(3deg); opacity: 1; }
+  94% { transform: translate(-2px, 0) skewX(0deg); opacity: 0.8; }
+  96% { transform: translate(3px, 1px) skewX(-2deg); opacity: 1; }
+  98% { transform: none; opacity: 0.9; }
+}
+
+@keyframes glitch-cyan {
+  0%, 89%, 100% { clip-path: inset(0 0 100% 0); transform: none; }
+  90% { clip-path: inset(10% 0 60% 0); transform: translate(-8px, 0); }
+  92% { clip-path: inset(55% 0 15% 0); transform: translate(7px, 0); }
+  94% { clip-path: inset(30% 0 45% 0); transform: translate(-5px, 0); }
+  96% { clip-path: inset(75% 0 5% 0); transform: translate(6px, 0); }
+  98% { clip-path: inset(0 0 85% 0); transform: translate(-4px, 0); }
+}
+
+@keyframes glitch-pink {
+  0%, 89%, 100% { clip-path: inset(0 0 100% 0); transform: none; }
+  91% { clip-path: inset(65% 0 10% 0); transform: translate(8px, 0); }
+  93% { clip-path: inset(20% 0 55% 0); transform: translate(-7px, 0); }
+  95% { clip-path: inset(45% 0 30% 0); transform: translate(5px, 0); }
+  97% { clip-path: inset(5% 0 80% 0); transform: translate(-6px, 0); }
+  99% { clip-path: inset(80% 0 0 0); transform: translate(4px, 0); }
+}
+
+/* people who prefer less motion get a still image */
+@media (prefers-reduced-motion: reduce) {
+  .hero-word span,
+  .hero-word span::before,
+  .hero-word span::after {
+    animation: none;
+  }
+}
+/* ---------- glitch effect on the hero person ---------- */
+/* the main photo shakes a little during each burst */
+.hero-person:not(.hero-person-ghost) {
+  animation: person-main 4s infinite steps(1);
+  animation-delay: 2.6s;
+}
+
+/* two tinted copies, hidden until a burst */
+.hero-person-ghost {
+  opacity: 0.7;
+  mix-blend-mode: screen;
+  clip-path: inset(0 0 100% 0);
+}
+
+.ghost-cyan {
+  filter: hue-rotate(170deg) saturate(3);
+  animation: person-cyan 2s infinite steps(1);
+  animation-delay: 2.6s;
+}
+
+.ghost-pink {
+  filter: hue-rotate(300deg) saturate(3);
+  animation: person-pink 2s infinite steps(1);
+  animation-delay: 2.6s;
+}
+
+@keyframes person-main {
+  0%, 89%, 100% { transform: translateX(-50%); }
+  90% { transform: translateX(calc(-50% - 4px)) skewX(-1.5deg); }
+  92% { transform: translateX(calc(-50% + 5px)); }
+  94% { transform: translateX(calc(-50% - 3px)) skewX(1deg); }
+  96% { transform: translateX(calc(-50% + 3px)); }
+  98% { transform: translateX(-50%); }
+}
+
+@keyframes person-cyan {
+  0%, 89%, 100% { clip-path: inset(0 0 100% 0); transform: translateX(-50%); }
+  90% { clip-path: inset(12% 0 62% 0); transform: translateX(calc(-50% - 14px)); }
+  92% { clip-path: inset(55% 0 20% 0); transform: translateX(calc(-50% + 12px)); }
+  94% { clip-path: inset(30% 0 45% 0); transform: translateX(calc(-50% - 9px)); }
+  96% { clip-path: inset(75% 0 5% 0); transform: translateX(calc(-50% + 10px)); }
+  98% { clip-path: inset(0 0 85% 0); transform: translateX(calc(-50% - 7px)); }
+}
+
+@keyframes person-pink {
+  0%, 89%, 100% { clip-path: inset(0 0 100% 0); transform: translateX(-50%); }
+  91% { clip-path: inset(65% 0 10% 0); transform: translateX(calc(-50% + 14px)); }
+  93% { clip-path: inset(20% 0 55% 0); transform: translateX(calc(-50% - 12px)); }
+  95% { clip-path: inset(45% 0 30% 0); transform: translateX(calc(-50% + 9px)); }
+  97% { clip-path: inset(5% 0 80% 0); transform: translateX(calc(-50% - 10px)); }
+  99% { clip-path: inset(80% 0 0 0); transform: translateX(calc(-50% + 7px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-person:not(.hero-person-ghost),
+  .ghost-cyan,
+  .ghost-pink {
+    animation: none;
+  }
+}

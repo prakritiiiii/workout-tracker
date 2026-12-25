@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import "./Landing.css";
+import "./Glitch.css";
 import {Tilt} from "../components/motion-primitives/tilt";
 import { Spotlight } from "../components/motion-primitives/spotlight";
  import { AnimatedBackground } from "../components/motion-primitives/animated-background";
@@ -87,14 +88,32 @@ function Landing() {
         <div className="hero-grain" />
 
         <div className="hero-word" aria-hidden="true">
-          <span>Build.</span>
-          <span>Grow.</span>
+          <span data-text="Build.">Build.</span>
+          <span data-text="Grow.">Grow.</span>
         </div>
 
         <img
           className="hero-person"
           src="/hero-cutout.png"
           alt="Athlete lifting in a dark gym"
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
+        />
+        <img
+          className="hero-person hero-person-ghost ghost-cyan"
+          src="/hero-cutout.png"
+          alt=""
+          aria-hidden="true"
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
+        />
+        <img
+          className="hero-person hero-person-ghost ghost-pink"
+          src="/hero-cutout.png"
+          alt=""
+          aria-hidden="true"
           onError={(e) => {
             e.currentTarget.style.display = "none";
           }}
