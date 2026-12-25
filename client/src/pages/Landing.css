@@ -3,6 +3,7 @@ html {
 }
 
 .landing {
+  overflow-x:clip;
   --accent: #ff6b2c;
   --violet: #a78bfa;
   --bg: #0f0720;
@@ -58,14 +59,19 @@ html {
 
 .landing-links {
   display: flex;
-  gap: 32px;
+  align-items: center;
+  gap: 8px;
   font-size: 0.75rem;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
 
+.landing-links a {
+  transition: color 0.25s ease;
+}
+
 .landing-links a:hover {
-  color: var(--accent);
+  color: #fff;
 }
 
 .landing-actions {
@@ -160,11 +166,11 @@ html {
   font-family: "Rubik 80s Fade", system-ui;
   font-weight: 400;
   font-style: normal;
-  font-size: clamp(2.5rem, 10vw, 10rem);
+  font-size: clamp(4.5rem, 16vw, 10rem);
   line-height: 0.9;
   text-transform: uppercase;
   white-space: nowrap;
-  color: rgba(255, 255, 255, 0.856);
+  color:  rgb(255, 107, 44, 0.5);
   text-shadow: 0 0 60px rgba(167, 139, 250, 0.5);
   pointer-events: none;
   user-select: none;
@@ -190,7 +196,21 @@ html {
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: linear-gradient(to top, rgba(15, 7, 32, 0.85) 0%, transparent 40%);
+  background: linear-gradient(to top, rgba(15, 7, 32, 0.85) 20%, transparent 50%);
+  pointer-events: none;
+}
+/* blurred band that melts the hero edge into the next section */
+.hero-blur-seam {
+  position: relative;
+  z-index: 2;
+  height: 90px;
+  margin: -66px -5% -24px;
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 7, 32, 0.2) 0%,
+    var(--bg) 65%
+  );
+  filter: blur(22px);
   pointer-events: none;
 }
 

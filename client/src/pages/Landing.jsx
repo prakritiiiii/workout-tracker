@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import "./Landing.css";
 import {Tilt} from "../components/motion-primitives/tilt";
 import { Spotlight } from "../components/motion-primitives/spotlight";
+ import { AnimatedBackground } from "../components/motion-primitives/animated-background";
+
 
 function ArrowIcon() {
   return (
@@ -47,11 +49,26 @@ function Landing() {
           <span className="logo-mark">LM</span>
           LiftMetrics
         </Link>
-
+      
         <nav className="landing-links">
-          <a href="#features">Features</a>
-          <a href="#how-it-works">How it works</a>
+          <AnimatedBackground
+            transition={{
+              type: 'spring',
+              bounce: 0.2,
+              duration: 0.3,
+            }}
+            enableHover
+          >
+            <a href="#features" data-id="features">
+              Features
+            </a>
+            <a href="#how-it-works" data-id="how-it-works">
+              How it works
+            </a>
+          </AnimatedBackground>
         </nav>
+
+
 
         <div className="landing-actions">
           <Link to="/login" className="login-link">
@@ -116,7 +133,7 @@ function Landing() {
           </div>
         </div> 
       </section>
-
+      <div className="hero-blur-seam" aria-hidden="true" />
       <section id="features" className="section">
         <h2>What you can do</h2>
                 <div className="feature-grid">
