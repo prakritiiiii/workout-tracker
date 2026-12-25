@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { AnimatePresence, motion } from "motion/react";
 import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext";
-import AuthLayout from "../components/AuthLayout";
+import  PasswordInput from "../components/PasswordInput";
+import GoogleButton from "../components/GoogleButton";
 
 function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -34,28 +36,22 @@ function Login() {
     }
   };
 
-  return (
-    <AuthLayout
-      title="Welcome back"
-      subtitle="Log in to see your workouts and progress."
-      footer={
-        <>
-          New here? <Link to="/signup">Create an account</Link>
-        </>
-      }
-    >
+   return (
+    <>
+      <h1>Hello! Welcome back</h1>
+      <p className="auth-subtitle">Log in to see your workouts and progress.</p>
+
       <form onSubmit={handleSubmit}>
         <input
           type="email"
           name="email"
-          placeholder="Email"
+          placeholder="Enter email"
           autoComplete="email"
           value={form.email}
           onChange={handleChange}
           required
         />
-        <input
-          type="password"
+        <PasswordInput
           name="password"
           placeholder="Password"
           autoComplete="current-password"
@@ -64,13 +60,40 @@ function Login() {
           required
         />
 
-        {error && <p className="error">{error}</p>}
+        <AnimatePresence>
+          {error && (
+            <motion.p
+              key={error}
+              className="error"
+              role="alert"
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0, x: [0, -8, 8, -6, 6, 0] }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4 }}
+            >
+              {error}
+            </motion.p>
+          )}
+        </AnimatePresence>
 
         <button type="submit" disabled={loading}>
-          {loading ? "Logging in..." : "Login"}
+          {loading ? (
+            <>
+              <span className="spinner" />
+              Logging in...
+            </>
+          ) : (
+            "Sign in"
+          )}
         </button>
       </form>
-    </AuthLayout>
+
+      <GoogleButton text="signin_with" onError={setError} />
+
+      <div className="auth-footer">
+        Don't have an account? <Link to="/signup">Create account</Link>
+      </div>
+    </>
   );
 }
 

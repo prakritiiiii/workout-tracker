@@ -53,6 +53,11 @@ function Landing() {
       
         <nav className="landing-links">
           <AnimatedBackground
+            style={{
+              background: "#ffffff",
+              border: "none",
+              borderRadius: "9999px",
+            }}
             transition={{
               type: 'spring',
               bounce: 0.2,
@@ -78,9 +83,9 @@ function Landing() {
               <ArrowIcon />
             </span>
           </Link>
-          <Link to="/signup" className="signup-btn">
+          {/* <Link to="/signup" className="signup-btn">
             Sign up
-          </Link>
+          </Link> */}
         </div>
       </header>
 

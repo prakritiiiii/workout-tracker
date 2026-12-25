@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { AnimatePresence, motion } from "motion/react";
 import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext";
-import AuthLayout from "../components/AuthLayout";
+import PasswordInput from "../components/PasswordInput";
+import GoogleButton from "../components/GoogleButton";
 
 function Signup() {
   const [form, setForm] = useState({ name: "", email: "", password: "" });
@@ -35,15 +37,10 @@ function Signup() {
   };
 
   return (
-    <AuthLayout
-      title="Join LiftMetrics"
-      subtitle="Create a free account and start tracking."
-      footer={
-        <>
-          Already have an account? <Link to="/login">Login</Link>
-        </>
-      }
-    >
+    <>
+      <h1>Create your account</h1>
+      <p className="auth-subtitle">Free to use. Start tracking in a minute.</p>
+
       <form onSubmit={handleSubmit}>
         <input
           type="text"
@@ -57,29 +54,56 @@ function Signup() {
         <input
           type="email"
           name="email"
-          placeholder="Email"
+          placeholder="Enter email"
           autoComplete="email"
           value={form.email}
           onChange={handleChange}
           required
         />
-        <input
-          type="password"
+        <PasswordInput
           name="password"
-          placeholder="Password (at least 8 characters)"
+          placeholder="Password (at least 6 characters)"
+          autoComplete="new-password"
           value={form.password}
           onChange={handleChange}
-          minLength={8}
+          minLength={6}
           required
         />
 
-        {error && <p className="error">{error}</p>}
+        <AnimatePresence>
+          {error && (
+            <motion.p
+              key={error}
+              className="error"
+              role="alert"
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0, x: [0, -8, 8, -6, 6, 0] }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4 }}
+            >
+              {error}
+            </motion.p>
+          )}
+        </AnimatePresence>
 
         <button type="submit" disabled={loading}>
-          {loading ? "Creating account..." : "Sign up"}
+          {loading ? (
+            <>
+              <span className="spinner" />
+              Creating account...
+            </>
+          ) : (
+            "Sign up"
+          )}
         </button>
       </form>
-    </AuthLayout>
+
+      <GoogleButton text="signup_with" onError={setError} />
+
+      <div className="auth-footer">
+        Already have an account? <Link to="/login">Sign in</Link>
+      </div>
+    </>
   );
 }
 

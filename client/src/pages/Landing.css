@@ -4,12 +4,12 @@ html {
 
 .landing {
   overflow-x:clip;
-  --accent: #ff6b2c;
-  --violet: #a78bfa;
-  --bg: #0f0720;
-  --panel: rgba(255, 255, 255, 0.07);
-  --border: rgba(255, 255, 255, 0.16);
-  --muted: #c4b8dc;
+  --accent: #e11d48;
+  --ember: #ea580c;
+  --bg: #000000;
+  --panel: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.12);
+  --muted: #a1a1aa;
 
   background: var(--bg);
   color: #fff;
@@ -61,17 +61,20 @@ html {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.75rem;
-  letter-spacing: 2px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
 .landing-links a {
+  color: #d4d4d8;
   transition: color 0.25s ease;
 }
 
-.landing-links a:hover {
-  color: #fff;
+.landing-links a:hover,
+.landing-links a[data-checked="true"] {
+  color: #000000;
 }
 
 .landing-actions {
@@ -137,9 +140,9 @@ html {
   padding: 120px 5vw 48px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 25%, rgba(167, 139, 250, 0.55), transparent 55%),
-    radial-gradient(circle at 90% 100%, rgba(255, 107, 44, 0.6), transparent 45%),
-    linear-gradient(165deg, #1c0b34 0%, #2b1256 45%, #12082a 100%);
+    radial-gradient(circle at 50% 25%, rgb(234, 88, 12, 0.55), transparent 55%),
+    radial-gradient(circle at 90% 100%, rgb(225, 29, 72, 0.6), transparent 45%),
+    linear-gradient(165deg, #870f0f 0%, #000000 45%, #000000 100%);
 }
 
 /* layer 1: grainy texture */
@@ -150,7 +153,7 @@ html {
   opacity: 0.35;
   mix-blend-mode: overlay;
   pointer-events: none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+ background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
 }
 
 /* layer 2: the giant word behind the person */
@@ -170,7 +173,7 @@ html {
   line-height: 0.9;
   text-transform: uppercase;
   white-space: nowrap;
-  color:  rgb(255, 107, 44, 0.5);
+  color:  rgba(255, 245, 240, 0.9);
   text-shadow: 0 0 60px rgba(167, 139, 250, 0.5);
   pointer-events: none;
   user-select: none;
@@ -181,7 +184,7 @@ html {
   position: absolute;
   z-index: 2;
   bottom: 0;
-  left: 70%;
+  left: 75%;
   transform: translateX(-50%);
   height: 105%;
   max-width: 90%;
@@ -196,7 +199,7 @@ html {
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: linear-gradient(to top, rgba(15, 7, 32, 0.85) 20%, transparent 50%);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 20%, transparent 50%);
   pointer-events: none;
 }
 /* blurred band that melts the hero edge into the next section */
@@ -359,12 +362,12 @@ html {
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-end;
-    padding-top: 100px;
+    padding-top: 10px;
   }
 
   .hero-person {
-    left: 50%;
-    height: 80%;
+    position: absolute;
+    height: 120%;
   }
 
   .hero-copy {

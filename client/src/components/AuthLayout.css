@@ -1,40 +1,93 @@
+/* ---------- page ---------- */
 .auth-page {
   --red: #e5232e;
 
   position: relative;
   min-height: 100vh;
-  box-sizing: border-box;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 80px 24px 24px;
+  flex-direction: column;
   overflow: hidden;
   background: #0a0a0b;
   color: #fff;
   font-family: "Inter", Arial, sans-serif;
 }
 
-/* the blurred photo; it reaches past the edges so the blur has no pale border */
+/* the blurred photo, drifting slowly */
 .auth-bg {
   position: absolute;
   inset: -40px;
   background:
-    linear-gradient(rgba(10, 10, 11, 0.55), rgba(10, 10, 11, 0.75)),
-    radial-gradient(circle at 50% 40%, rgba(229, 35, 46, 0.3), transparent 60%),
-    url("/auth-bg.webp") center / cover no-repeat;
+    linear-gradient(rgba(10, 10, 11, 0.5), rgba(10, 10, 11, 0.8)),
+    radial-gradient(circle at 25% 60%, rgba(229, 35, 46, 0.35), transparent 55%),
+    url("/auth-bg.png") center / cover no-repeat;
   filter: blur(10px);
+  animation: bg-drift 28s ease-in-out infinite alternate;
+}
+
+@keyframes bg-drift {
+  from { transform: scale(1.02) translate(0, 0); }
+  to { transform: scale(1.12) translate(-1.5%, -1%); }
+}
+
+/* soft glows floating in the background */
+.auth-orb {
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.orb-one {
+  top: -80px;
+  left: -100px;
+  width: 420px;
+  height: 420px;
+  background: var(--red);
+  animation: orb-float-a 18s ease-in-out infinite alternate;
+}
+
+.orb-two {
+  right: -80px;
+  bottom: -100px;
+  width: 360px;
+  height: 360px;
+  background: #ff6b2c;
+  animation: orb-float-b 22s ease-in-out infinite alternate;
+}
+
+@keyframes orb-float-a {
+  to { transform: translate(120px, 80px) scale(1.2); }
+}
+
+@keyframes orb-float-b {
+  to { transform: translate(-140px, -90px) scale(1.15); }
+}
+
+/* ---------- top bar ---------- */
+.auth-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 5vw;
+}
+
+.auth-nav a {
+  color: #fff;
+  text-decoration: none;
 }
 
 .auth-logo {
-  position: absolute;
-  top: 24px;
-  left: 5vw;
-  z-index: 2;
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #fff;
-  text-decoration: none;
   font-family: "Anton", Impact, sans-serif;
   font-size: 1.3rem;
   letter-spacing: 2px;
@@ -52,117 +105,308 @@
   letter-spacing: 0;
 }
 
-/* the glass card */
-.auth-card {
+.auth-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.auth-home {
+  padding: 8px 14px;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.auth-home:hover {
+  opacity: 1;
+}
+
+.auth-tab {
+  position: relative;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.auth-tab-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.auth-tab-label {
+  position: relative;
+}
+
+.auth-tab.active .auth-tab-label {
+  color: #16161a;
+}
+
+/* ---------- stage: athlete and card swap sides ---------- */
+.auth-stage {
   position: relative;
   z-index: 1;
+  flex: 1;
+  width: min(1100px, 92vw);
+  margin: 0 auto;
+  padding-top: 72px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  gap: 4vw;
+}
+
+.auth-stage.is-signup {
+  flex-direction: row-reverse;
+}
+
+.auth-figure {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: calc(100vh - 100px);
+}
+
+.auth-person {
+  height: calc(100vh - 100px);
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+  user-select: none;
+}
+
+.auth-panel {
+  flex: 0 0 min(400px, 100%);
+  display: flex;
+  align-items: center;
+  padding-bottom: 24px;
+}
+
+/* ---------- the glass card ---------- */
+.auth-card {
+  position: relative;
   width: 100%;
-  max-width: 400px;
   box-sizing: border-box;
   padding: 36px 32px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 18px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
 
+/* the light that follows the mouse */
+.auth-card .spotlight {
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.18),
+    rgba(229, 35, 46, 0.15) 45%,
+    transparent 80%
+  );
+}
+
 .auth-card h1 {
   margin: 0 0 6px;
-  font-family: "Anton", Impact, sans-serif;
-  font-weight: 400;
-  font-size: 2.2rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  font-family: "Rubik", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  text-align: center;
 }
 
 .auth-subtitle {
   margin: 0 0 24px;
-  color: #c4c4cc;
+  color: #d4d4dc;
   font-size: 0.95rem;
+  text-align: center;
 }
 
 .auth-card form {
-  max-width: none;
+  display: flex;
+  flex-direction: column;
   gap: 14px;
+  max-width: none;
 }
 
 .auth-card input {
-  padding: 12px 14px;
-  color: #fff;
-  font-size: 1rem;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px 14px;
+  color: #16161a;
+  font: inherit;
+  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid transparent;
+  border-radius: 8px;
   outline: none;
+  transition: box-shadow 0.2s, background 0.2s;
 }
 
 .auth-card input::placeholder {
-  color: #9a9aa5;
+  color: #5c5c66;
 }
 
 .auth-card input:focus {
-  border-color: var(--red);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(229, 35, 46, 0.4);
 }
 
-/* stops the browser's pale autofill colour from breaking the look */
 .auth-card input:-webkit-autofill {
-  -webkit-text-fill-color: #fff;
-  box-shadow: 0 0 0 1000px rgba(20, 20, 22, 0.95) inset;
+  -webkit-text-fill-color: #16161a;
+  box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.95) inset;
 }
 
-.auth-card button {
-  padding: 12px;
-  color: #fff;
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  background: var(--red);
+/* password field with the eye button */
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 46px;
+}
+
+.eye-btn {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  color: #4a4a55;
+  background: none;
   border: none;
-  border-radius: 999px;
+  transform: translateY(-50%);
   cursor: pointer;
-  transition: filter 0.2s;
 }
 
-.auth-card button:hover:not(:disabled) {
-  filter: brightness(1.15);
+.eye-btn:hover {
+  color: #16161a;
 }
 
-.auth-card button:disabled {
+/* the main button */
+.auth-card button[type="submit"] {
+  padding: 13px;
+  color: #16161a;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  background: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, opacity 0.2s;
+}
+
+.auth-card button[type="submit"]:hover:not(:disabled) {
+  background: #ececf1;
+  transform: translateY(-1px);
+}
+
+.auth-card button[type="submit"]:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.auth-card button[type="submit"]:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  vertical-align: -2px;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  border-top-color: #16161a;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 .auth-card .error {
   margin: 0;
   padding: 8px 12px;
-  color: #ff8a93;
+  color: #ffb3b9;
   font-size: 0.9rem;
-  background: rgba(229, 35, 46, 0.15);
-  border: 1px solid rgba(229, 35, 46, 0.4);
+  background: rgba(229, 35, 46, 0.2);
+  border: 1px solid rgba(229, 35, 46, 0.5);
   border-radius: 8px;
+}
+
+/* "Or continue with" and the Google button */
+.social {
+  margin-top: 20px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: #d4d4dc;
+  font-size: 0.8rem;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.google-slot {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
 }
 
 .auth-footer {
   margin-top: 20px;
-  color: #c4c4cc;
+  color: #d4d4dc;
   font-size: 0.9rem;
   text-align: center;
 }
 
 .auth-footer a {
   color: #fff;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-@media (max-width: 480px) {
-  .auth-card {
-    padding: 28px 20px;
+/* ---------- small screens: the athlete steps aside ---------- */
+@media (max-width: 860px) {
+  .auth-figure {
+    display: none;
   }
 
-  .auth-logo {
-    top: 16px;
+  .auth-stage,
+  .auth-stage.is-signup {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .auth-links .auth-home {
+    display: none;
+  }
+}
+
+/* a still page for people who asked for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .auth-bg,
+  .auth-orb,
+  .spinner {
+    animation: none;
   }
 }
