@@ -140,7 +140,7 @@ html {
   padding: 120px 5vw 48px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 25%, rgb(234, 88, 12, 0.55), transparent 55%),
+    radial-gradient(circle at 50% 25%, rgba(234, 12, 12, 0.55), transparent 55%),
     radial-gradient(circle at 90% 100%, rgb(225, 29, 72, 0.6), transparent 45%),
     linear-gradient(165deg, #870f0f 0%, #000000 45%, #000000 100%);
 }
