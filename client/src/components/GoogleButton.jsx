@@ -81,7 +81,13 @@ function GoogleButton({ text = "signin_with", onError }) {
   }, [text]);
 
   // no client ID yet, or the script was blocked: show nothing
-  if (!CLIENT_ID || failed) return null;
+  //if (!CLIENT_ID || failed) return null;
+    if (!CLIENT_ID) {
+    return <p className="auth-subtitle">Google ID missing (VITE_GOOGLE_CLIENT_ID)</p>;
+  }
+  if (failed) {
+    return <p className="auth-subtitle">Google script could not load</p>;
+  }
 
   return (
     <div className="social">

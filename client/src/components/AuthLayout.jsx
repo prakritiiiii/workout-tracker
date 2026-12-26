@@ -64,7 +64,7 @@ function AuthLayout() {
               aria-hidden="true"
               className="auth-person"
               initial={false}
-              animate={{ scaleX: isSignup ? 1 : -1 }}
+              animate={{ scaleX: 1}}
               transition={swap}
               onError={(e) => {
                 e.currentTarget.style.display = "none";

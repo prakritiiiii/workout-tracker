@@ -12,7 +12,7 @@ const app = express();
 app.set("trust proxy", 1);
 
 // only these websites may talk to the API
-const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173,https://liftmetricss.vercel.app,https://your-dev-preview.vercel.app")
   .split(",")
   .map((url) => url.trim());
 

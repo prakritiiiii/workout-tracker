@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext";
 import WorkoutForm from "../components/WorkoutForm";
@@ -94,9 +94,9 @@ function Dashboard() {
     }
   };
 
-  const handleLogout = () => {
-    logout(true); // Pass true to indicate user-initiated logout
-  };
+  // const handleLogout = () => {
+  //   logout(true); // Pass true to indicate user-initiated logout
+  // };
   //workoutFilters logic added below
 
   // every exercise name used so far, for the filter drop-down
@@ -144,21 +144,9 @@ function Dashboard() {
 
   return (
     <div className="dash">
-      <header className="dash-top">
-        <Link to="/" className="dash-logo">
-          <span className="dash-logo-mark">LM</span>
-          LiftMetrics
-        </Link>
-
-        <div className="dash-user">
-          <span>Hi, {user?.name}</span>
-          <button onClick={handleLogout}>Logout</button>
-        </div>
-      </header>
-
       <div className="dash-content">
         <div className="dash-heading">
-          <h1>Dashboard</h1>
+          <h1>Hi, {user?.name}</h1>
           <button className="primary" onClick={() => setShowForm(!showForm)}>
             {showForm ? "Close" : "+ Log a workout"}
           </button>
