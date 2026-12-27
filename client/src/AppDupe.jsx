@@ -8,6 +8,7 @@ import ComingSoon from "./pages/ComingSoon";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AuthLayout from "./components/AuthLayout";
 import AppShell from "./components/AppShell";
+import Exercises from "./pages/Exercises";
 
 function AppDupe() {
   return (
@@ -27,6 +28,7 @@ function AppDupe() {
         }
       >
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/exercises" element={<Exercises />} />
         <Route
           path="/workout"
           element={

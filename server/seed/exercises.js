@@ -1,0 +1,157 @@
+const e = (name, muscleGroup, equipment, type, instructions) => ({
+  name,
+  muscleGroup,
+  equipment,
+  type,
+  instructions,
+});
+
+module.exports = [
+  // ---------- chest ----------
+  e("Barbell Bench Press", "chest", "barbell", "weight_reps",
+    "Lie on a flat bench with your eyes under the bar. Lower the bar to your mid chest with your elbows about 45 degrees from your body, then press it back up until your arms are straight."),
+  e("Incline Barbell Bench Press", "chest", "barbell", "weight_reps",
+    "Set the bench to a slight incline of about 30 degrees. Lower the bar to your upper chest and press it straight up, keeping your feet planted and your shoulder blades pinched together."),
+  e("Dumbbell Bench Press", "chest", "dumbbell", "weight_reps",
+    "Lie on a flat bench holding a dumbbell in each hand over your chest. Lower them until your elbows are just below bench level, then press up and slightly inward."),
+  e("Incline Dumbbell Press", "chest", "dumbbell", "weight_reps",
+    "Lie on an incline bench with the dumbbells at shoulder height. Press them up until your arms are straight, then lower with control."),
+  e("Dumbbell Fly", "chest", "dumbbell", "weight_reps",
+    "Lie on a flat bench with the dumbbells above your chest and a soft bend in your elbows. Open your arms in a wide arc until you feel a stretch across your chest, then bring them back together."),
+  e("Cable Crossover", "chest", "cable", "weight_reps",
+    "Stand between two high pulleys with a handle in each hand and lean slightly forward. Bring your hands together in front of your chest in a wide arc, squeeze, and return slowly."),
+  e("Push-Up", "chest", "bodyweight", "bodyweight_reps",
+    "Start in a plank with your hands slightly wider than your shoulders. Lower your chest to just above the floor with your body in a straight line, then push back up."),
+  e("Machine Chest Press", "chest", "machine", "weight_reps",
+    "Adjust the seat so the handles line up with your mid chest. Press forward until your arms are almost straight, then return slowly without letting the weights touch down."),
+
+  // ---------- back ----------
+  e("Deadlift", "back", "barbell", "weight_reps",
+    "Stand with the bar over your mid foot and grip it just outside your legs. Keep your back flat, push the floor away and stand tall, then lower the bar back along your legs."),
+  e("Pull-Up", "back", "bodyweight", "bodyweight_reps",
+    "Hang from a bar with an overhand grip a little wider than your shoulders. Pull until your chin passes the bar, then lower yourself until your arms are straight."),
+  e("Chin-Up", "back", "bodyweight", "bodyweight_reps",
+    "Hang from a bar with an underhand grip about shoulder width. Pull your chin over the bar, leading with your chest, and lower with control."),
+  e("Lat Pulldown", "back", "cable", "weight_reps",
+    "Sit with your thighs under the pad and grip the bar wider than your shoulders. Pull the bar to your upper chest, squeezing your shoulder blades down, then let it rise slowly."),
+  e("Barbell Row", "back", "barbell", "weight_reps",
+    "Hinge forward at the hips with a flat back and the bar hanging below your knees. Pull the bar to your lower ribs, then lower it without rounding your back."),
+  e("Dumbbell Row", "back", "dumbbell", "weight_reps",
+    "Rest one hand and knee on a bench with a dumbbell in your other hand. Pull the dumbbell to your hip, keeping your torso still, and lower it slowly."),
+  e("Seated Cable Row", "back", "cable", "weight_reps",
+    "Sit with your feet on the plates and your knees slightly bent. Pull the handle to your belly while keeping your chest tall, then extend your arms slowly."),
+
+  // ---------- shoulders ----------
+  e("Overhead Press", "shoulders", "barbell", "weight_reps",
+    "Stand with the bar at your upper chest and your elbows slightly forward. Press it overhead until your arms are straight, moving your head through at the top, then lower it back."),
+  e("Dumbbell Shoulder Press", "shoulders", "dumbbell", "weight_reps",
+    "Sit or stand with the dumbbells at shoulder height, palms facing forward. Press them overhead until your arms are straight, then lower to ear level."),
+  e("Lateral Raise", "shoulders", "dumbbell", "weight_reps",
+    "Stand holding light dumbbells at your sides. Raise your arms out to the side until they reach shoulder height, leading with your elbows, then lower slowly."),
+  e("Front Raise", "shoulders", "dumbbell", "weight_reps",
+    "Hold dumbbells in front of your thighs with your palms facing you. Lift them straight forward to shoulder height without swinging, then lower with control."),
+  e("Rear Delt Fly", "shoulders", "dumbbell", "weight_reps",
+    "Bend forward at the hips holding light dumbbells under your chest. Raise your arms out to the sides with a soft bend in your elbows, squeezing your upper back."),
+  e("Face Pull", "shoulders", "cable", "weight_reps",
+    "Set a rope on a cable at face height and pull it towards your face, with your hands ending beside your ears. Keep your elbows high and squeeze your upper back, then return slowly."),
+
+  // ---------- biceps ----------
+  e("Barbell Curl", "biceps", "barbell", "weight_reps",
+    "Stand holding a barbell with an underhand grip. Curl it up to your shoulders keeping your elbows close to your sides, then lower it fully."),
+  e("Dumbbell Curl", "biceps", "dumbbell", "weight_reps",
+    "Hold a dumbbell in each hand at your sides. Curl them up while turning your palms toward your shoulders, then lower slowly."),
+  e("Hammer Curl", "biceps", "dumbbell", "weight_reps",
+    "Hold the dumbbells with your palms facing each other. Curl them up without twisting your wrists, then lower with control."),
+  e("Cable Curl", "biceps", "cable", "weight_reps",
+    "Face a low pulley with a straight or EZ bar. Curl the bar toward your chest, keeping your upper arms still, and lower it slowly."),
+
+  // ---------- triceps ----------
+  e("Triceps Pushdown", "triceps", "cable", "weight_reps",
+    "Stand at a high pulley with your elbows tucked at your sides. Push the bar or rope down until your arms are straight, then let it rise slowly without moving your elbows."),
+  e("Skull Crusher", "triceps", "barbell", "weight_reps",
+    "Lie on a bench holding a bar above your chest with straight arms. Bend your elbows to lower the bar toward your forehead, then press it back up."),
+  e("Overhead Triceps Extension", "triceps", "dumbbell", "weight_reps",
+    "Hold one dumbbell with both hands overhead. Lower it behind your head by bending your elbows, keeping them pointed forward, then extend your arms."),
+  e("Dip", "triceps", "bodyweight", "bodyweight_reps",
+    "Support yourself on parallel bars with your arms straight. Lower until your upper arms are about parallel to the floor, then push back up."),
+  e("Close-Grip Bench Press", "triceps", "barbell", "weight_reps",
+    "Lie on a bench and grip the bar with your hands about shoulder width. Lower the bar to your lower chest with your elbows close to your body, then press up."),
+
+  // ---------- quads ----------
+  e("Back Squat", "quads", "barbell", "weight_reps",
+    "Rest the bar on your upper back and stand with your feet about shoulder width. Sit down and back until your thighs are at least parallel to the floor, keeping your chest up, then stand."),
+  e("Front Squat", "quads", "barbell", "weight_reps",
+    "Hold the bar on the front of your shoulders with your elbows high. Squat down keeping your torso upright, then drive back up."),
+  e("Leg Press", "quads", "machine", "weight_reps",
+    "Sit in the machine with your feet shoulder width on the platform. Lower the platform until your knees are bent about 90 degrees, then press it away without locking your knees."),
+  e("Leg Extension", "quads", "machine", "weight_reps",
+    "Sit with the pad resting on your lower shins. Straighten your legs fully, pause, and lower slowly."),
+  e("Goblet Squat", "quads", "dumbbell", "weight_reps",
+    "Hold one dumbbell against your chest. Squat down between your knees keeping your chest tall, then stand back up."),
+  e("Bulgarian Split Squat", "quads", "dumbbell", "weight_reps",
+    "Place your back foot on a bench behind you and hold dumbbells at your sides. Lower your back knee toward the floor, then drive through your front foot to stand."),
+  e("Walking Lunge", "quads", "dumbbell", "weight_reps",
+    "Step forward into a lunge until both knees are bent about 90 degrees. Push off your front foot and step through into the next lunge."),
+
+  // ---------- hamstrings ----------
+  e("Romanian Deadlift", "hamstrings", "barbell", "weight_reps",
+    "Hold the bar at your thighs with a slight bend in your knees. Push your hips back and slide the bar down your legs until you feel a stretch in your hamstrings, then stand tall."),
+  e("Leg Curl", "hamstrings", "machine", "weight_reps",
+    "Lie or sit in the machine with the pad above your heels. Curl your heels toward your glutes, then lower slowly."),
+
+  // ---------- glutes ----------
+  e("Hip Thrust", "glutes", "barbell", "weight_reps",
+    "Sit with your upper back against a bench and a bar across your hips. Drive your hips up until your body forms a straight line, squeeze your glutes, then lower."),
+  e("Glute Bridge", "glutes", "bodyweight", "bodyweight_reps",
+    "Lie on your back with your knees bent and feet flat. Lift your hips until your body is in a straight line from shoulders to knees, then lower."),
+  e("Cable Kickback", "glutes", "cable", "weight_reps",
+    "Attach an ankle strap to a low pulley and face the machine. Kick your leg straight back, squeezing your glute, without arching your lower back."),
+
+  // ---------- calves ----------
+  e("Standing Calf Raise", "calves", "machine", "weight_reps",
+    "Stand with the balls of your feet on a platform. Rise as high as you can onto your toes, pause, and lower your heels below the platform."),
+  e("Seated Calf Raise", "calves", "machine", "weight_reps",
+    "Sit with your knees under the pad and the balls of your feet on the platform. Lift your heels as high as you can, then lower with control."),
+
+  // ---------- abs ----------
+  e("Plank", "abs", "bodyweight", "duration",
+    "Rest on your forearms and toes with your body in a straight line. Brace your stomach and hold without letting your hips sag or rise."),
+  e("Crunch", "abs", "bodyweight", "bodyweight_reps",
+    "Lie on your back with your knees bent. Curl your shoulders off the floor by tightening your stomach, then lower slowly."),
+  e("Hanging Leg Raise", "abs", "bodyweight", "bodyweight_reps",
+    "Hang from a bar with your arms straight. Raise your legs until they are level with your hips or higher, then lower without swinging."),
+  e("Cable Crunch", "abs", "cable", "weight_reps",
+    "Kneel below a high pulley holding the rope at your head. Curl your elbows toward your knees by rounding your spine, then return slowly."),
+  e("Russian Twist", "abs", "bodyweight", "bodyweight_reps",
+    "Sit leaning back slightly with your feet raised or on the floor. Rotate your torso to move a weight, or just your hands, from one side to the other."),
+  e("Ab Wheel Rollout", "abs", "other", "bodyweight_reps",
+    "Kneel holding the wheel under your shoulders. Roll forward as far as you can while keeping your back flat, then pull yourself back."),
+
+  // ---------- forearms ----------
+  e("Wrist Curl", "forearms", "dumbbell", "weight_reps",
+    "Rest your forearms on your thighs with your palms up, holding dumbbells. Let the weights roll to your fingertips, then curl them up with your wrists."),
+  e("Farmer's Carry", "forearms", "dumbbell", "distance_duration",
+    "Hold a heavy dumbbell in each hand at your sides. Walk with tall posture and short steps for the set distance or time."),
+
+  // ---------- cardio ----------
+  e("Running", "cardio", "bodyweight", "distance_duration",
+    "Run at a steady pace you can keep for the whole session. Land softly under your body and keep your breathing relaxed."),
+  e("Walking", "cardio", "bodyweight", "distance_duration",
+    "Walk briskly with your arms swinging naturally. A steady pace that raises your heart rate counts."),
+  e("Cycling", "cardio", "machine", "distance_duration",
+    "Adjust the seat so your knee is slightly bent at the bottom of each pedal turn. Keep a steady pace and a resistance you can sustain."),
+  e("Rowing Machine", "cardio", "machine", "distance_duration",
+    "Push with your legs first, then lean back slightly and pull the handle to your lower chest. Return in reverse order: arms, body, then legs."),
+  e("Jump Rope", "cardio", "other", "duration",
+    "Hold the handles at hip height and turn the rope with your wrists. Jump just high enough to clear it and land softly on the balls of your feet."),
+  e("Stair Climber", "cardio", "machine", "duration",
+    "Hold the rails lightly for balance and step at a steady pace. Stand tall and avoid leaning your weight on the handles."),
+
+  // ---------- full body ----------
+  e("Burpee", "full body", "bodyweight", "bodyweight_reps",
+    "From standing, drop your hands to the floor, jump your feet back to a plank, and lower your chest. Push up, jump your feet in, and jump up with your arms overhead."),
+  e("Kettlebell Swing", "full body", "kettlebell", "weight_reps",
+    "Stand with the kettlebell on the floor in front of you. Hinge at the hips to swing it back between your legs, then snap your hips forward to swing it to chest height."),
+  e("Thruster", "full body", "barbell", "weight_reps",
+    "Hold a barbell at your shoulders and squat down. Stand up quickly and press the bar overhead in one movement, then lower it back to your shoulders."),
+];

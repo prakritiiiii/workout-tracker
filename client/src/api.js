@@ -22,3 +22,6 @@ export async function apiRequest(path, { method = "GET", body, token } = {}) {
   }
   return data;
 }
+// true when the server says the login is missing or has expired
+export const isSessionError = (err) =>
+  err.message === "Not logged in" || err.message.includes("log in again");

@@ -1,8 +1,9 @@
 require("dotenv").config();
 const connectDB = require("./config/db");
+const seedExercises = require("./seed/seedExercises");
 const app = require("./app");
 
-connectDB();
+connectDB().then(seedExercises);;
 
 const PORT = process.env.PORT || 5000;
 

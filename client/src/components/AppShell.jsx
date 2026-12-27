@@ -8,6 +8,7 @@ import {
   TrendingUp,
   User,
   LogOut,
+  BookOpen,
 } from "lucide-react";
 import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext";
@@ -16,6 +17,7 @@ import "./AppShell.css";
 const links = [
   { to: "/dashboard", label: "Home", icon: House },
   { to: "/workout", label: "Workout", icon: Dumbbell },
+  { to: "/exercises", label: "Exercises", icon: BookOpen },
   { to: "/routines", label: "Routines", icon: ClipboardList },
   { to: "/history", label: "History", icon: History },
   { to: "/progress", label: "Progress", icon: TrendingUp },
@@ -38,7 +40,7 @@ function AppShell() {
     };
     syncUser();
   }, []);
-  
+
   return (
     <div className="shell">
       <aside className="shell-nav">

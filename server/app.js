@@ -6,6 +6,7 @@ const authRoutes = require("./routes/authRoutes");
 const workoutRoutes = require("./routes/workoutRoutes");
 const goalRoutes = require("./routes/goalRoutes");
 const settingsRoutes = require("./routes/settingsRoutes");
+const exerciseRoutes = require("./routes/exerciseRoutes");
 
 const app = express();
 
@@ -47,5 +48,6 @@ app.use("/api/auth", authLimiter, authRoutes);
 app.use("/api/workouts", workoutRoutes);
 app.use("/api/goals", goalRoutes);
 app.use("/api/settings", settingsRoutes);
+app.use("/api/exercises", exerciseRoutes);
 
 module.exports = app;

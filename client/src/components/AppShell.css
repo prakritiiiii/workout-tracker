@@ -157,8 +157,8 @@
   .shell-link {
     flex-direction: column;
     gap: 2px;
-    padding: 6px 8px;
-    font-size: 0.7rem;
+    padding: 6px 2px;
+    font-size: 0.62rem;
   }
 
   .shell-link.active {
