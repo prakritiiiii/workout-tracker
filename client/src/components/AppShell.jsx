@@ -1,3 +1,4 @@
+import { useEffect } from "react"; 
 import { NavLink, Outlet } from "react-router-dom";
 import {
   House,
@@ -8,6 +9,7 @@ import {
   User,
   LogOut,
 } from "lucide-react";
+import { apiRequest } from "../api";
 import { useAuth } from "../context/AuthContext";
 import "./AppShell.css";
 
@@ -21,8 +23,22 @@ const links = [
 ];
 
 function AppShell() {
-  const { user, logout } = useAuth();
+  const { user, token,logout, updateUser } = useAuth();
 
+  useEffect(() => {
+    const syncUser = async () => {
+      try {
+        const data = await apiRequest("/api/auth/me", { token });
+        updateUser(data.user);
+      } catch (err) {
+        if (err.message.includes("log in again") || err.message === "Not logged in") {
+          logout();
+        }
+      }
+    };
+    syncUser();
+  }, []);
+  
   return (
     <div className="shell">
       <aside className="shell-nav">

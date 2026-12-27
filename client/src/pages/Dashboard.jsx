@@ -8,6 +8,9 @@ import Progress from "../components/Progress";
 import Goals from "../components/Goals";
 import Recommendations from "../components/Recommendations";
 import "./Dashboard.css";
+import { AnimatePresence } from "motion/react";
+import SetupBanner from "../components/SetupBanner";
+import { useSettings } from "../hooks/useSettings";
 
 const sortByDate = (list) =>
   [...list].sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -24,6 +27,7 @@ function Dashboard() {
   const [filters, setFilters] = useState(emptyFilters);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const settings = useSettings();
 
   const handleSessionError = (err) => {
     if (err.message.includes("log in again") || err.message === "Not logged in") {
@@ -151,6 +155,9 @@ function Dashboard() {
             {showForm ? "Close" : "+ Log a workout"}
           </button>
         </div>
+        <AnimatePresence>
+          {!settings.onboardingDone && <SetupBanner key="setup" />}
+        </AnimatePresence>
 
         <div className="dash-grid">
           <main className="dash-main">

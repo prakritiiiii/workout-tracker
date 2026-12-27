@@ -5,6 +5,7 @@ const { rateLimit } = require("express-rate-limit");
 const authRoutes = require("./routes/authRoutes");
 const workoutRoutes = require("./routes/workoutRoutes");
 const goalRoutes = require("./routes/goalRoutes");
+const settingsRoutes = require("./routes/settingsRoutes");
 
 const app = express();
 
@@ -45,5 +46,6 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authLimiter, authRoutes);
 app.use("/api/workouts", workoutRoutes);
 app.use("/api/goals", goalRoutes);
+app.use("/api/settings", settingsRoutes);
 
 module.exports = app;
